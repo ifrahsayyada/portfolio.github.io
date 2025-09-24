@@ -1,0 +1,447 @@
+/* ===== Navbar ===== */
+.spidey-navbar {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  min-height: 56px;
+  z-index: 1000;
+  background: #111;
+  box-shadow: none;
+  transition: background 0.5s, box-shadow 0.5s;
+}
+
+.spidey-navbar.scrolled {
+  background: radial-gradient(circle at top center, #ffc107 0%, #111 80%);
+  box-shadow: 0 4px 20px rgba(255, 193, 7, 0.6);
+}
+
+.spidey-brand { color: #fff; font-size: 1.5rem; letter-spacing: 2px; text-decoration: none; transition: color 0.2s;}
+.spidey-brand:hover { color: #ffc107; }
+
+.spidey-nav-list { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; justify-content: center; }
+.spidey-link { color: #fff; font-weight: 500; text-decoration: none; font-size: 1.1rem; padding: 0.25rem 0.5rem; border-radius: 4px; transition: background 0.2s, color 0.2s;}
+.spidey-link:hover { background: #ffc10733; color: #ffc107; }
+
+/* ===== Hero Section ===== */
+.hero-section { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#111; color:#fff; text-align:center; padding:4rem 2rem;}
+.hero-title { font-size:3rem; font-weight:800; margin-bottom:1rem; line-height:1.2; letter-spacing:-1px; }
+.hero-subtitle { font-size:1.5rem; color:#aaa; margin-top:1rem; }
+
+/* ===== About Section ===== */
+#about { background:#111; color:#fff; min-height:60vh; display:flex; align-items:center; justify-content:center; padding:4rem 2rem; }
+.about-container {
+  background: #1a1a1a;
+  padding: 2rem;
+  border-radius: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.about-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Profile image container with black-yellow glow */
+.about-img-container {
+  display:flex; justify-content:center; align-items:center; position:relative; overflow:hidden;
+  border-radius:50%; width:250px; height:250px; margin:0 auto;
+  background:#111;
+  box-shadow: 0 0 20px #ffc107, 0 0 40px #ffc10750;
+  animation: fadeIn 1.5s ease-in-out forwards;
+}
+.about-img-container img {
+  width:100%; height:100%; object-fit:cover; border-radius:50%;
+  filter: brightness(0.7) contrast(1.2);
+  mix-blend-mode: lighten;
+  transition: transform 0.3s, filter 0.3s;
+}
+.about-img-container:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.75) contrast(1.3);
+}
+
+/* About text */
+#about .hero-title { font-size:2.5rem; font-weight:800; letter-spacing:-1px; }
+#about .hero-subtitle { font-size:1.3rem; color:#ccc; line-height:1.6; margin-top:0.5rem; }
+
+/* Typing effect */
+.typing-text { font-family:'Inter', monospace; font-size:1.3rem; color:#ccc; white-space:pre-wrap; line-height:1.6; }
+.cursor { display:inline-block; width:1ch; animation: blink 0.8s step-end infinite; color:#ffc107; }
+
+@keyframes blink { 50% { opacity:0; } }
+
+/* Fade-in animation */
+.fade-in { opacity:0; animation: fadeIn 1s forwards; }
+@keyframes fadeIn { 0%{opacity:0; transform:scale(0.9);} 100%{opacity:1; transform:scale(1);} }
+
+/* General reset */
+body { margin:0; font-family:'Inter', Arial, sans-serif; background:#f9f9f9; color:#222; padding-top:56px; }
+
+/* Responsive */
+@media (max-width:600px){
+  .hero-title, #about .hero-title { font-size:2rem; }
+  .hero-subtitle, #about .hero-subtitle, .typing-text { font-size:1.1rem; }
+}
+
+#projects {
+  background: #111;
+  color: #fff;
+  padding: 4rem 2rem;
+}
+
+/* Project cards styling */
+.project-card {
+  background: #1a1a1a !important; /* override Bootstrap bg */
+  border-radius: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-height: 220px !important; /* fixed small rectangle */
+  transition: transform 0.3s, box-shadow 0.3s !important;
+  position: relative !important;
+  width: 100% !important;
+}
+
+.project-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 10px 30px rgba(255, 193, 7, 0.5) !important;
+}
+
+.project-title {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #ffc107 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.project-desc {
+  color: #ccc !important;
+  font-size: 0.95rem !important;
+  margin-top: 0.5rem !important;
+}
+
+.btn-explore {
+  background: #ffc107 !important;
+  color: #111 !important;
+  border: none !important;
+  padding: 0.4rem 1rem !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  align-self: center !important;
+  transition: all 0.3s !important;
+}
+
+.btn-explore:hover {
+  background: #e0a800 !important;
+  transform: scale(1.05) !important;
+}
+
+/* Optional subtle icon decoration */
+.project-card::before {
+  content: "🦇";
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  font-size: 3rem;
+  color: #ffc10710;
+  transition: all 0.3s;
+}
+
+.project-card:hover::before {
+  color: #ffc10750;
+  transform: rotate(20deg) scale(1.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+  .project-card {
+    min-height: 200px !important;
+    padding: 1rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .project-card {
+    min-height: 180px !important;
+    padding: 0.8rem !important;
+  }
+}
+.skill-card {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  background: #1a1a1a;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.skill-card .icon {
+  font-size: 2rem;
+  z-index: 2;
+}
+
+.skill-card .skill-name {
+  font-size: 0.75rem;
+  color: #ccc;
+  z-index: 2;
+  margin-top: 0.3rem;
+}
+
+/* Batman wings effect same as projects */
+.skill-card::before {
+  content: "🦇";
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  font-size: 4rem;
+  color: #ffc10710;
+  transition: all 0.3s;
+}
+
+.skill-card::after {
+  content: "🦇";
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  font-size: 4rem;
+  color: #ffc10710;
+  transition: all 0.3s;
+}
+
+.skill-card:hover::before,
+.skill-card:hover::after {
+  color: #ffc10750;
+  transform: rotate(15deg) scale(1.2);
+}
+
+.skills-icons, .tools-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .skill-card { width: 75px; height: 75px; font-size: 0.7rem; }
+}
+
+@media (max-width: 576px) {
+  .skill-card { width: 65px; height: 65px; font-size: 0.65rem; }
+}
+.contact-card {
+  position: relative;
+  background: #1a1a1a;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 193, 7, 0.5);
+}
+
+/* Batman wings effect */
+.contact-card::before,
+.contact-card::after {
+  content: "🦇";
+  position: absolute;
+  top: -20px;
+  font-size: 5rem;
+  color: #ffc10710;
+  transition: all 0.3s;
+}
+
+.contact-card::before {
+  right: -20px;
+}
+
+.contact-card::after {
+  left: -20px;
+}
+
+.contact-card:hover::before,
+.contact-card:hover::after {
+  color: #ffc10750;
+  transform: rotate(15deg) scale(1.2);
+}
+
+.contact-input {
+  background: #111;
+  border: 1px solid #ffc10733;
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.3s;
+}
+
+.contact-input:focus {
+  border-color: #ffc107;
+  outline: none;
+  box-shadow: 0 0 10px #ffc10766;
+}
+
+.btn-submit {
+  background: #ffc107;
+  color: #111;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-submit:hover {
+  background: #e0a800;
+  transform: scale(1.05);
+}
+/* ===== Footer matches Navbar ===== */
+.spidey-footer {
+  background: #111;
+  box-shadow: none;
+  transition: background 0.5s, box-shadow 0.5s;
+  width: 100%;
+  z-index: 999;
+}
+
+.spidey-footer .spidey-link {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.spidey-footer .spidey-link:hover {
+  background: #ffc10733;
+  color: #ffc107;
+}
+
+.spidey-footer .spidey-brand {
+  color: #fff;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.spidey-footer .spidey-brand:hover {
+  color: #ffc107;
+
+}
+.bat-effect::before,
+.bat-effect::after {
+  content: "🦇";
+  position: absolute;
+  font-size: 5rem;
+  color: #ffc10710;
+  transition: all 0.3s;
+  z-index: 0;
+}
+
+.bat-effect::before {
+  top: -20px;
+  right: -20px;
+}
+
+.bat-effect::after {
+  top: -20px;
+  left: -20px;
+}
+
+.bat-effect:hover::before,
+.bat-effect:hover::after,
+.bat-effect.in-view::before,
+.bat-effect.in-view::after {
+  color: #ffc10750;
+  transform: rotate(20deg) scale(1.2);
+}
+/* Hero Section */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #111 0%, #222 100%);
+  color: #fff;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0.5rem 0;
+  letter-spacing: -1px;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  color: #ccc;
+  font-family: 'Courier New', monospace;
+}
+
+/* Highlight with Batman wings */
+.highlight-code {
+  position: relative;
+  color: #ffc107;
+  font-weight: 700;
+  padding: 0 0.5rem;
+  transition: all 0.3s;
+}
+
+.highlight-code::before,
+.highlight-code::after {
+  content: "🦇";
+  position: absolute;
+  font-size: 2.5rem;
+  top: -15px;
+  opacity: 0.1;
+  transition: all 0.3s ease;
+}
+
+.highlight-code::before { left: -25px; transform: rotate(-10deg); }
+.highlight-code::after { right: -25px; transform: rotate(10deg); }
+
+.highlight-code:hover::before,
+.highlight-code:hover::after {
+  transform: scale(1.2) rotate(0deg);
+  opacity: 0.5;
+}
+
+/* Animated cursor effect for subtitle */
+.hero-subtitle::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 3px;
+  color: #ffc107;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .hero-title { font-size: 2.5rem; }
+  .hero-subtitle { font-size: 1.25rem; }
+}
+
+@media (max-width: 576px) {
+  .hero-title { font-size: 2rem; }
+  .hero-subtitle { font-size: 1rem; }
+}
